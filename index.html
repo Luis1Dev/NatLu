@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossa História ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rosa: #d6336c;
+    --rosa-claro: #ffe0e9;
+    --creme: #fff8f0;
+    --texto: #3a2a2f;
+    --dourado: #c9a86a;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    color: var(--texto);
+    background: var(--creme);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #ffe0e9 0%, #fff8f0 100%);
+    padding: 2rem;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--rosa);
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    max-width: 600px;
+    margin-bottom: 2rem;
+    font-style: italic;
+    color: #6a4a52;
+  }
+  .hero .foto-hero {
+    width: min(320px, 80vw);
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 200px 200px 20px 20px;
+    box-shadow: 0 20px 50px rgba(214,51,108,0.3);
+    margin-bottom: 2rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--rosa);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: transform .3s, box-shadow .3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(214,51,108,0.4);
+  }
+
+  /* ===== SEÇÕES ===== */
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .titulo-secao {
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--rosa);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .titulo-secao::after {
+    content: '❦';
+    display: block;
+    font-size: 1.2rem;
+    color: var(--dourado);
+    margin-top: .5rem;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--rosa-claro), var(--rosa), var(--rosa-claro));
+    transform: translateX(-50%);
+  }
+  .evento {
+    display: flex;
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .evento:nth-child(odd) { flex-direction: row-reverse; }
+  .evento .conteudo {
+    width: 45%;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    transition: transform .4s;
+  }
+  .evento:hover .conteudo { transform: translateY(-5px); }
+  .evento .conteudo .data {
+    color: var(--dourado);
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+  }
+  .evento .conteudo h3 {
+    font-size: 1.4rem;
+    color: var(--rosa);
+    margin-bottom: .5rem;
+  }
+  .evento .conteudo p { line-height: 1.6; color: #5a4a4f; }
+  .evento .foto-timeline {
+    width: 45%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  .evento .foto-timeline img, 
+  .evento .foto-timeline video {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+  .evento::after {
+    content: '♥';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--rosa);
+    background: var(--creme);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 0 0 4px var(--rosa-claro);
+  }
+
+  /* ===== CARDS SIGNIFICADO ===== */
+  .grid-significado {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .card-significado {
+    background: white;
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--rosa);
+    transition: transform .3s;
+  }
+  .card-significado:hover { transform: translateY(-8px); }
+  .card-significado .icone { font-size: 2.5rem; margin-bottom: 1rem; }
+  .card-significado h3 { color: var(--rosa); margin-bottom: .5rem; font-size: 1.3rem; }
+  .card-significado p { color: #5a4a4f; line-height: 1.6; }
+
+  /* ===== GALERIA ===== */
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .galeria img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform .4s, box-shadow .4s;
+    cursor: pointer;
+  }
+  .galeria img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(214,51,108,0.3);
+    z-index: 2;
+  }
+
+  /* ===== CARTA ===== */
+  .carta {
+    background: white;
+    padding: clamp(2rem, 6vw, 4rem);
+    border-radius: 24px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.9;
+    color: #4a3a3f;
+    position: relative;
+  }
+  .carta::before {
+    content: '"';
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    font-size: 6rem;
+    color: var(--rosa-claro);
+    line-height: 1;
+  }
+  .carta .assinatura {
+    text-align: right;
+    margin-top: 2rem;
+    font-style: normal;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    color: var(--rosa);
+  }
+
+  /* ===== PEDIDO ===== */
+  .pedido {
+    background: linear-gradient(135deg, var(--rosa) 0%, #a02550 100%);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .pedido h2 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin-bottom: 1.5rem;
+    animation: aparecer 1.5s ease;
+  }
+  .pedido .anel { font-size: 5rem; margin-bottom: 1rem; animation: flutuar 3s ease-in-out infinite; }
+  .pedido p {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    opacity: .95;
+  }
+  .botoes-pedido {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-sim {
+    background: white;
+    color: var(--rosa);
+    font-size: 1.4rem;
+    padding: 1.2rem 4rem;
+    font-weight: 700;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .btn-sim:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255,255,255,0.6);
+  }
+  .btn-nao {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    font-size: 1.1rem;
+    padding: 1.2rem 2.5rem;
+    position: relative;
+    transition: transform .3s;
+  }
+
+  .coracao {
+    position: fixed;
+    pointer-events: none;
+    font-size: 2rem;
+    animation: subir 3s ease-out forwards;
+    z-index: 999;
+  }
+  @keyframes subir {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5) rotate(360deg); opacity: 0; }
+  }
+  @keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-15px); }
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== REVELAR AO SCROLL ===== */
+  .revelar {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .revelar.ativo {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== MÚSICA ===== */
+  #btn-musica {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--rosa);
+    color: white;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    z-index: 100;
+    transition: transform .3s;
+  }
+  #btn-musica:hover { transform: scale(1.1); }
+
+  /* ===== TELA DE ABERTURA (VÍDEO) ===== */
+  #tela-abertura {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+  }
+  #video-inicio {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #btn-pular {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 1px solid white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    transition: background 0.3s;
+  }
+  #btn-pular:hover { background: rgba(255, 255, 255, 0.2); }
+  .sumir {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ===== RESPONSIVO ===== */
+  @media (max-width: 700px) {
+    .timeline::before { left: 20px; }
+    .evento, .evento:nth-child(odd) { flex-direction: column; align-items: flex-start; padding-left: 55px; }
+    .evento .conteudo, .evento .foto-timeline { width: 100%; }
+    .evento::after { left: 20px; }
+    .evento .foto-timeline { margin-bottom: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= VÍDEO DE ABERTURA ================= -->
+<div id="tela-abertura">
+  <!-- Coloque o nome exato do seu vídeo de abertura abaixo -->
+  <video id="video-inicio" src="jogar.mp4" autoplay muted playsinline></video>
+  <button id="btn-pular" onclick="fecharAbertura()">Pular introdução ⏭</button>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <img src="./IMG-20230328-WA0027.webp" alt="Nós dois" class="foto-hero">
+  <h1>Nossa História</h1>
+  <p>"Toda grande história de amor começa com um simples encontro. A nossa começou assim..."</p>
+  <a href="#timeline" class="btn">Começar nossa história ↓</a>
+</header>
+
+<!-- ================= MÚSICA ================= -->
+<audio id="musica" loop>
+  <source src="Alento.mp3" type="audio/mpeg">
+</audio>
+<button id="btn-musica" title="Tocar/Pausar música">🎵</button>
+
+<!-- ================= TIMELINE ================= -->
+<section id="timeline">
+  <div class="container">
+    <h2 class="titulo-secao revelar">Como tudo começou</h2>
+    <div class="timeline">
+
+      <div class="evento revelar">
+        <div class="conteudo">
+          <div class="data">Tudo começou em um fim de ano...</div>
+          <h3>O dia do primeiro encontro.</h3>
+          <p>Eu cheguei e você já estava lá me esperando, vi você em um banco da praça da igreja,
+             fiquei meio na dúvida, então me aproximei, era você, fiquei com um frio na barriga rss.
+              A noite estava fria, pra esquentar, fomos tomar sorvete rss. Um dia desse, 
+              você comentou que não foi uma boa ideia rss. Enfim a noite desenrolou, 
+              conversamos por horas, e eu não vi o tempo passar. 
+              Conversamos sobre como víamos o mundo, sobre nossos gostos musicais, série, filmes, livros...
+               achei você muito inteligente, e engraçada. Lhe dei meu casaco para você vestir. 
+               O frio foi bom, pois lhe abracei rss.</p>
+        </div>
+        <div class="foto-timeline"><img src="sorvete.webp" alt="Primeiro encontro"></div>
+      </div>
+
+      <div class="evento revelar">
+        <div class="conteudo">
+          <div class="data">Data</div>
+          <h3>Nosso primeiro beijo</h3>
+          <p>Nosso primeiro beijo foi no primeiro encontro, foi na praça da igreja de São Francisco,
+             em Ibiapina, eu aproveitei o frio para lhe abraçar, assim fiquei mais perto de você, 
+             então em uma pausa na conversa, eu lhe beijei, foi muito bom, seus lábios estavam frio, rss, 
+             mal eu sabia que eu estava dando um passo para conhecer uma pessoa incrível, 
+             com o poder de fazer despertar a felicidade em mim, então eu conheci o amor da minha vida. </p>
+        </div>
+        <div class="foto-timeline"><img src="amorNL.jpg" alt="Primeiro beijo"></div>
+      </div>
+
+      <div class="evento revelar">
+        <div class="conteudo">
+          <div class="data">Data</div>
+          <h3>Nossos rolês </h3>
+          <p>Nossos rolês rss, fomos a shows, saímos para jantar, fomos a paias, 
+            foi uma das melhores experiências, com você ao meu lado. Ter ido ao show do Super Combo,
+             foi algo muito bom, eu gostei muito, e a gente falou com a banda e tirou foto, 
+             hoje é uma das bandas que mais gosto. Enfim, Deus nos permita muitas mais
+              viagens e experiências incríveis.  </p>
+        </div>
+        <div class="foto-timeline">
+          <video src="viagens.mp4" controls playsinline></video>
+        </div>
+      </div>
+
+      <div class="evento revelar">
+        <div class="conteudo">
+          <div class="data">Hoje</div>
+          <h3>E aqui estamos nós</h3>
+          <p>O que posso falar desses quase quatro anos? Posso lhe dizer que estou feliz, você tem o 
+            poder de fazer me sentir bem, e do contrário também rss. Você se tornou uma pessoa
+             muito especial em minha vida. Quero ver você sempre feliz. </p>
+        </div>
+        <!-- Corrigido: tirei a barra (/) daqui também -->
+        <div class="foto-timeline"><img src="hoje.jpg" alt="Hoje"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNIFICADO ================= -->
+<section style="background: var(--rosa-claro);">
+  <div class="container">
+    <h2 class="titulo-secao revelar">O que você significa pra mim</h2>
+    <div class="grid-significado">
+
+      <div class="card-significado revelar">
+        <div class="icone">💖</div>
+        <h3>Minha paz</h3>
+        <p>Quando estou com você me sinto em paz, leve, o dia que vou lhe encontrar, 
+          é sempre um dia especial pra mim. </p>
+      </div>
+
+      <div class="card-significado revelar">
+        <div class="icone">😄</div>
+        <h3>Minha alegria</h3>
+        <p>Os dias com você são mais alegres, você consegue fazer eu rir de tudo, até sem querer,
+           você faz eu rir. As vezes me pego rindo de lembranças com você rss.</p>
+      </div>
+
+      <div class="card-significado revelar">
+        <div class="icone">🤝</div>
+        <h3>Minha parceira</h3>
+        <p>Você é minha parceira, minha mochila, por mim, lhe levaria pra todo lugar rss. 
+          Obrigado pelos apoios, por as palavras que me faz refletir, você é mais pé no chão, 
+          eu sou mais sonhador. Obrigado pelo carinho, meu amor.</p>
+      </div>
+
+      <div class="card-significado revelar">
+        <div class="icone">🏡</div>
+        <h3>Meu futuro</h3>
+        <p>Você é a pessoa que quero em minha vida, que quero construir uma história, 
+          uma família, quero você em meu presente e futuro. </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<!-- ================= BOTÃO PARA A GALERIA ================= -->
+<section style="background: var(--creme); text-align: center;">
+  <div class="container">
+    <h2 class="titulo-secao revelar">Nossos momentos</h2>
+    <p style="margin-bottom: 2rem; font-size: 1.1rem; color: #5a4a4f;">Essa é uma seção especial 
+      com vários momentos nossos...</p>
+    <a href="galeria.html" class="btn revelar">Ver todas as fotos 📸</a>
+  </div>
+</section>
+
+<!-- ================= CARTA ================= -->
+<section style="background: var(--rosa-claro);" id="carta">
+  <div class="container">
+    <h2 class="titulo-secao revelar">Uma carta para meu amor</h2>
+    <div class="carta revelar">
+      Meu amor,<br><br>
+      Meu amor, para chegar até esse momento, passamos por muitas coisas —
+       dificuldades, alegrias, aprendizados. Quero que você saiba da grande 
+       importância que tem na minha vida. Você me faz muito bem; quando estou ao seu lado,
+        o sorriso sai fácil e a alegria transborda. Eu quero muito te ver feliz e tenho um orgulho imenso de você, 
+        da mulher que está se tornando. Digo "se tornando" porque a vida não para, o tempo passa e a gente 
+        muda muito o que pensa — e, no meio de tudo isso, quero que saiba que você está indo muito bem. 
+        Obrigado pelos conselhos e pelos puxões de orelha, rs. Estou lutando para me desenvolver, 
+        e a sua torcida me impulsiona.
+
+A nossa história começou através da tecnologia, rs. Eu estava navegando no Instagram, 
+vi aquela garota linda e adicionei. Um dia, você postou uma música que eu conhecia desde
+ criança — "chuva no telhado, vento no portão...", rs. Reagi completando a letra,
+  e assim começamos a conversar.
+
+Quando finalmente saímos, eu te vi na praça da igreja matriz e cheguei a ficar na 
+dúvida se era você mesmo, rs, até me aproximar e ter certeza. Estava frio, e tínhamos 
+combinado de tomar sorvete por causa das nossas conversas. Mesmo com o frio, fomos lá e 
+tomamos, rs. Entre conversas, aproveitei o frio para te abraçar e, numa pausa, veio o nosso 
+primeiro beijo, rs. Gostei tanto do papo — te achei muito madura e inteligente 
+— que a noite terminou com uma felicidade enorme por ter te conhecido.
+
+Quando o ano começou, fiquei animado para te ver pelo IF: você com seus cachos 
+e cabelo descolorido, estilosa demais. Com o passar dos dias, fui me apaixonando. 
+Cheguei a te pedir em namoro antes da hora e não deu certo, mas depois, sim, 
+começamos a namorar. Conhecer seus traços e o seu jeito de pensar só fez meu amor crescer.
+
+Antes de você chegar, eu pedi a Deus alguém especial. Uma vez você me perguntou o
+ porquê desse pedido, e a verdade é que eu tinha cansado de tanta superficialidade
+  — acho que até tinha medo de amar. Foi você quem despertou esse amor em mim. Eu doei todo 
+  o meu amor para você e não me arrependo nem um segundo: você é incrível.
+
+Hoje já são quase quatro anos de namoro. Estar com você alivia os meus pensamentos e traz cor 
+para a minha vida. Amor é construção: é como uma plantinha, precisa ser regada e cuidada 
+todos os dias para crescer. Acho que estamos indo bem, vamos fazer da certo. 
+<div class="assinatura">— Com todo meu amor, Luis Carlos O.C </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PEDIDO ================= -->
+<section class="pedido" id="pedido">
+  <div class="anel">💍</div>
+  <h2>Meu amor Natalice...</h2>
+  <p>Desde o dia em que te conheci, eu soube que minha vida nunca mais seria a mesma. Você é minha melhor amiga, minha companheira, meu lar. E eu quero passar o resto da vida ao seu lado.</p>
+  <p style="font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2.5rem); font-style: italic;">
+    Você quer se casar comigo?
+  </p>
+  <div class="botoes-pedido">
+    <button class="btn btn-sim" onclick="celebrar()">SIM 💍</button>
+    <button class="btn btn-nao" id="btn-nao" onmouseover="fugir(this)">Não</button>
+  </div>
+  <div id="mensagem-final" style="display:none; margin-top: 2.5rem;">
+    <h2 style="color: white; margin-bottom: 1rem;">Eu Te AMO, Natalice! ❤️</h2>
+    <p style="color: white;">Você me faz a pessoa mais feliz do mundo. Te amo!</p>
+  </div>
+</section>
+
+<!-- ================= JS ================= -->
+<script>
+  // ===== Controle do Vídeo de Abertura =====
+  const videoInicio = document.getElementById('video-inicio');
+  const telaAbertura = document.getElementById('tela-abertura');
+
+  videoInicio.addEventListener('ended', fecharAbertura);
+
+  function fecharAbertura() {
+    telaAbertura.classList.add('sumir');
+    setTimeout(() => {
+      telaAbertura.style.display = 'none';
+      videoInicio.pause();
+    }, 800);
+  }
+
+  // ===== Revelar ao scroll =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('ativo'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.revelar').forEach(el => observer.observe(el));
+
+  // ===== Música =====
+  const musica = document.getElementById('musica');
+  const btnMusica = document.getElementById('btn-musica');
+  let tocando = false;
+  btnMusica.addEventListener('click', () => {
+    if (tocando) { musica.pause(); btnMusica.textContent = '🎵'; }
+    else { musica.play(); btnMusica.textContent = '🔇'; }
+    tocando = !tocando;
+  });
+
+  // ===== Botão "Não" que foge =====
+  let fugas = 0;
+  function fugir(btn) {
+    fugas++;
+    const frases = ['Tem certeza?', 'Pensa bem...', 'Não faz isso 🥺', 'Por favorzinho!', 'Eu ainda te amo!'];
+    if (fugas >= 5) {
+      btn.style.display = 'none';
+      return;
+    }
+    const dx = (Math.random() - 0.5) * 300;
+    const dy = (Math.random() - 0.5) * 200;
+    btn.style.transform = `translate(${dx}px, ${dy}px)`;
+    btn.textContent = frases[(fugas - 1) % frases.length];
+  }
+
+  // ===== Celebrar (SIM) =====
+  function celebrar() {
+    document.getElementById('btn-nao').style.display = 'none';
+    document.querySelector('.btn-sim').style.display = 'none';
+    document.getElementById('mensagem-final').style.display = 'block';
+
+    // Chuva de corações
+    const emojis = ['❤️','💖','💕','💘','💝','🌹','✨'];
+    let count = 0;
+    const chuva = setInterval(() => {
+      const c = document.createElement('div');
+      c.className = 'coracao';
+      c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.bottom = '0';
+      c.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+      if (++count > 60) clearInterval(chuva);
+    }, 120);
+  }
+</script>
+
+</body>
+</html>
